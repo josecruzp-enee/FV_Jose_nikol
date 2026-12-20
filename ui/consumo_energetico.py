@@ -233,6 +233,117 @@ def obtener_perfil_kw_24h() -> Dict[int, float]:
         23: 1.82,
     }
 
+def obtener_perfil_kw_24h() -> Dict[int, float]:
+    """
+    Perfil horario estimado de consumo eléctrico para establecimiento
+    comercial con sistema de climatización de alta capacidad.
+
+    Equipos:
+    - Cinco aires acondicionados de 5 toneladas de refrigeración.
+    - Capacidad individual: 60,000 BTU/h.
+    - Capacidad total instalada: 300,000 BTU/h.
+    - Capacidad total de refrigeración: 25 TR.
+    - EER supuesto: 12 BTU/Wh.
+    - Potencia eléctrica nominal estimada por equipo: 5.00 kW.
+    - Potencia eléctrica total instalada: 25.00 kW.
+    - Factor de utilización promedio diario: 75 %.
+
+    Horario de operación:
+    - Apertura: 8:30 a. m.
+    - Cierre: 8:00 p. m.
+    - Tiempo de operación diaria: 11.50 horas.
+    - Días de operación mensual considerados: 30 días.
+
+    Criterio del perfil:
+    - Durante la madrugada y primeras horas de la mañana los
+      equipos de climatización permanecen apagados.
+
+    - Entre las 08:30 y 09:00 se considera el encendido de los
+      equipos y el inicio del proceso de enfriamiento del local.
+      Se considera únicamente media hora de operación dentro
+      del intervalo horario de las 08:00 a las 09:00.
+
+    - Entre las 09:00 y 10:00 se considera una demanda elevada
+      debido a la carga térmica acumulada durante el período
+      de inactividad del sistema de climatización.
+
+    - Entre las 10:00 y 12:00 se considera una estabilización
+      de la temperatura interior del establecimiento.
+
+    - Entre las 12:00 y 16:00 se incrementa progresivamente
+      la demanda eléctrica debido al aumento de la temperatura
+      exterior, radiación solar, ocupación del establecimiento
+      e infiltraciones de aire por apertura de puertas.
+
+    - Entre las 15:00 y 17:00 se considera el período de mayor
+      demanda térmica sostenida del establecimiento.
+
+    - Entre las 17:00 y 20:00 disminuye progresivamente la
+      demanda de climatización debido a la reducción de la
+      radiación solar y temperatura exterior.
+
+    - A partir de las 20:00 se considera el apagado total
+      de los equipos de climatización.
+
+    Parámetros energéticos:
+    - Potencia eléctrica instalada: 25.00 kW.
+    - Potencia promedio durante operación: 18.75 kW.
+    - Demanda máxima promedio horaria: 21.00 kW.
+    - Factor de utilización promedio: 75 %.
+    - Horas equivalentes a plena carga: 8.625 h/día.
+
+    Energía diaria:
+    - 25.00 kW x 11.50 h x 0.75 = 215.625 kWh/día.
+
+    Energía mensual:
+    - 215.625 kWh/día x 30 días = 6,468.75 kWh/mes.
+
+    Energía anual:
+    - 215.625 kWh/día x 365 días = 78,703.13 kWh/año.
+
+    Nota:
+    Este perfil corresponde exclusivamente al consumo eléctrico
+    estimado del sistema de climatización del establecimiento.
+
+    No incluye iluminación, tomacorrientes, equipos electrónicos,
+    refrigeración comercial ni otras cargas auxiliares.
+
+    La curva es sintética y se utiliza para la evaluación
+    preliminar de sistemas fotovoltaicos de autoconsumo.
+
+    Los valores deberán calibrarse mediante información de placa,
+    registros de facturación eléctrica o mediciones de campo.
+
+    Cada valor representa la potencia promedio durante una hora.
+    La suma de los 24 valores equivale a 215.625 kWh/día.
+    """
+
+    return {
+        0: 0.00,
+        1: 0.00,
+        2: 0.00,
+        3: 0.00,
+        4: 0.00,
+        5: 0.00,
+        6: 0.00,
+        7: 0.00,
+        8: 10.625,
+        9: 20.00,
+        10: 17.00,
+        11: 17.00,
+        12: 18.00,
+        13: 19.00,
+        14: 20.00,
+        15: 21.00,
+        16: 21.00,
+        17: 19.00,
+        18: 17.00,
+        19: 16.00,
+        20: 0.00,
+        21: 0.00,
+        22: 0.00,
+        23: 0.00,
+    }
 
 # ======================================================
 # VALIDACIONES PERFIL HORARIO
